@@ -470,3 +470,75 @@ body {
         padding: 20px;
     }
 }
+
+/* Project category filters */
+
+.project-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.filter-btn {
+    font-family: inherit;
+    font-size: 0.85rem;
+    padding: 9px 16px;
+
+    background-color: var(--surface-color);
+    color: var(--muted-color);
+
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.filter-btn:hover {
+    border-color: var(--accent-color);
+    color: var(--text-color);
+}
+
+.filter-btn.active {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: var(--bg-color);
+}
+
+.filter-btn:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 3px;
+}
+
+/* Hidden project cards */
+
+.project-card[hidden],
+.no-projects[hidden] {
+    display: none;
+}
+
+/* Empty category message */
+
+.no-projects {
+    text-align: center;
+    color: var(--muted-color);
+    padding: 50px 20px;
+}
+
+/* Mobile filters */
+
+@media (max-width: 480px) {
+
+    .project-filters {
+        gap: 8px;
+    }
+
+    .filter-btn {
+        font-size: 0.8rem;
+        padding: 8px 12px;
+    }
+}

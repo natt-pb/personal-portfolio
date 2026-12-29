@@ -30,3 +30,51 @@ themeToggle.addEventListener("click", function () {
 
     localStorage.setItem("theme", newTheme);
 });
+
+// Project category filtering
+
+const filterButtons = document.querySelectorAll(".filter-btn");
+const projectCards = document.querySelectorAll(".featured-projects .project-card");
+const noProjectsMessage = document.getElementById("no-projects");
+
+filterButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const selectedCategory = button.dataset.filter;
+
+        // Update the active filter button
+        filterButtons.forEach(btn => {
+            btn.classList.remove("active");
+            btn.setAttribute("aria-pressed", "false");
+        });
+
+        button.classList.add("active");
+        button.setAttribute("aria-pressed", "true");
+
+        let visibleCount = 0;
+
+        // Filter the project cards
+        projectCards.forEach(card => {
+
+            const projectCategory = card.dataset.category;
+
+            const matches =
+                selectedCategory === "ALL" ||
+                selectedCategory === projectCategory;
+
+            card.hidden = !matches;
+
+            if (matches) {
+                visibleCount++;
+            }
+        });
+
+        // Display message when no projects match
+        if (noProjectsMessage) {
+            noProjectsMessage.hidden = visibleCount !== 0;
+        }
+
+    });
+
+});

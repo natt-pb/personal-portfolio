@@ -51,10 +51,52 @@
                 </p>
             </div>
 
+            <div class="project-filters"
+                 role="group"
+                 aria-label="Filter projects by category">
+
+                <button type="button"
+                        class="filter-btn active"
+                        data-filter="ALL"
+                        aria-pressed="true">
+                    All
+                </button>
+
+                <button type="button"
+                        class="filter-btn"
+                        data-filter="SOFTWARE_ENGINEERING"
+                        aria-pressed="false">
+                    SE
+                </button>
+
+                <button type="button"
+                        class="filter-btn"
+                        data-filter="MACHINE_LEARNING"
+                        aria-pressed="false">
+                    ML
+                </button>
+
+                <button type="button"
+                        class="filter-btn"
+                        data-filter="DATA_ENGINEERING"
+                        aria-pressed="false">
+                    Data Engineering
+                </button>
+
+                <button type="button"
+                        class="filter-btn"
+                        data-filter="EMBEDDED_SYSTEMS"
+                        aria-pressed="false">
+                    Embedded Systems
+                </button>
+
+            </div>
+
             <div class="projects-grid">
 
                 <article class="project-card"
-                         th:each="project : ${featuredProjects}">
+                         th:each="project : ${featuredProjects}"
+                        th:attr="data-category=${project.category.name()}">
 
                     <div class="project-header">
 
@@ -98,6 +140,13 @@
                 </article>
 
             </div>
+
+            <p id="no-projects"
+               class="no-projects"
+               role="status"
+               hidden>
+                No projects in this category yet.
+            </p>
 
         </section>
 

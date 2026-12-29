@@ -9,13 +9,15 @@ public class Project {
     private final String status;
     private final String githubUrl;
     private final boolean featured;
+    private final ProjectCategory category;
 
     public Project(String title,
                    String description,
                    List<String> technologies,
                    String status,
                    String githubUrl,
-                   boolean featured) {
+                   boolean featured,
+                   ProjectCategory category) {
 
         this.title = title;
         this.description = description;
@@ -23,6 +25,7 @@ public class Project {
         this.status = status;
         this.githubUrl = githubUrl;
         this.featured = featured;
+        this.category =category;
     }
 
     public String getTitle() {
@@ -48,5 +51,9 @@ public class Project {
     public boolean isFeatured() {
         return featured;
     }
+    public ProjectCategory getCategory() {
+        return category;
+    }
 }
+
 

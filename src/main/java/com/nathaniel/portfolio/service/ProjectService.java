@@ -2,6 +2,7 @@ package com.nathaniel.portfolio.service;
 
 import com.nathaniel.portfolio.model.Project;
 import org.springframework.stereotype.Service;
+import com.nathaniel.portfolio.model.ProjectCategory;
 
 import java.util.List;
 
@@ -16,7 +17,8 @@ public class ProjectService {
                     List.of("Java", "Spring Boot", "Thymeleaf"),
                     "In development",
                     "",
-                    true
+                    true,
+                    ProjectCategory.SOFTWARE_ENGINEERING
             ),
 
             new Project(
@@ -25,7 +27,8 @@ public class ProjectService {
                     List.of("Python", "PostgreSQL", "Apache Airflow"),
                     "Planned",
                     "",
-                    true
+                    true,
+                    ProjectCategory.DATA_ENGINEERING
             ),
 
             new Project(
@@ -34,7 +37,8 @@ public class ProjectService {
                     List.of("SQL", "PostgreSQL", "dbt"),
                     "Planned",
                     "",
-                    true
+                    true,
+                    ProjectCategory.DATA_ENGINEERING
             ),
 
             new Project(
@@ -43,7 +47,8 @@ public class ProjectService {
                     List.of("Python", "Apache Kafka", "Docker"),
                     "Planned",
                     "",
-                    true
+                    true,
+                    ProjectCategory.DATA_ENGINEERING
             )
     );
 
