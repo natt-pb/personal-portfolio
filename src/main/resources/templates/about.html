@@ -1,54 +1,97 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-    <title>About Me</title>
-</head>
+<head th:replace="~{fragments/head :: head('About | Nathaniel Baah')}">
+    </head>
 <body>
-    <header>
-        <nav>
-            <a th:href="@{/}">Home</a>
-            <a th:href="@{/about}">About</a>
-        </nav>
+    <header th:replace="~{fragments/navbar :: navbar}">
     </header>
 
-    <main>
-        <section>
-            <h1>About Me</h1>
-            <p>
-                Hi, I'm Nathaniel Baah, a Computer Science student at the
-                University of Cape Coast, Ghana
-            </p>
+    <main class="container about-page">
 
-            <p>
-                My interests include software engineering, machine learning, data engineering
-                and embedded systems.
-            </p>
-
-            <p>
-                I enjoy exploring new technologies, solving problems and building practical
-                applications. This website serves as a record of my projects, technical interests
-                and learning journey
-
+        <section class="page-heading">
+            <p class="eyebrow">GET TO KNOW ME</p>
+            <h1>About Me.</h1>
+            <p class="page-description">
+                Computer Science student, technology enthusiast
+                and aspiring researcher.
             </p>
         </section>
 
-        <section>
+        <section class="about-section">
+            <h2>Background</h2>
+
+            <p>
+                Hi, I'm Nathaniel Baah, a Computer Science student
+                at the University of Cape Coast, Ghana.
+            </p>
+
+            <p>
+                I'm interested in software engineering, machine
+                learning, data engineering and embedded systems.
+                I enjoy understanding how systems work and applying
+                that knowledge to practical problems.
+            </p>
+
+            <p>
+                This website serves as a record of my projects,
+                technical interests and continuous learning.
+            </p>
+        </section>
+
+        <section class="about-section">
+            <h2>Education</h2>
+
+            <div class="education-card">
+                <h3>University of Cape Coast</h3>
+                <p>B.Sc. Computer Science</p>
+                <span>Expected graduation: 2027</span>
+            </div>
+        </section>
+
+        <section class="about-section">
+            <h2>Technical Interests</h2>
+
+            <div class="interests-grid">
+
+                <div class="interest-card">
+                    <h3>Software Engineering</h3>
+                    <p>Designing and building reliable software.</p>
+                </div>
+
+                <div class="interest-card">
+                    <h3>Machine Learning</h3>
+                    <p>Exploring intelligent systems and data-driven models.</p>
+                </div>
+
+                <div class="interest-card">
+                    <h3>Data Engineering</h3>
+                    <p>Building data pipelines and processing systems.</p>
+                </div>
+
+                <div class="interest-card">
+                    <h3>Embedded Systems</h3>
+                    <p>Exploring hardware and software integration.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="about-section">
             <h2>Technical Skills</h2>
-            <ul>
-                <li>Java</li>
-                <li>Python</li>
-                <li>C++</li>
-                <li>SQL</li>
-                <li>Git and GitHub</li>
-            </ul>
+
+            <div class="skills-list">
+                <span class="skill-tag">Java</span>
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">C++</span>
+                <span class="skill-tag">SQL</span>
+                <span class="skill-tag">Git</span>
+                <span class="skill-tag">GitHub</span>
+            </div>
         </section>
+
     </main>
 
-    <footer>
-        <p>&copy; 2026 Nathaniel Baah</p>
+    <footer th:replace="~{fragments/footer :: footer}">
     </footer>
 
 </body>

@@ -1,19 +1,111 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0"
-    <title>My Portfolio</title>
+    <head th:replace="~{fragments/head :: head('Home | Nathaniel Baah')}">
+    </head>
 </head>
 <body>
-    <h1>Welcome to my portfolio</h1>
-    <p>Computer Science Student</p>
+    <header th:replace="~{fragments/navbar :: navbar}">
+    </header>
+    <main class="container">
 
-    <p>
-        Documenting my projects, technical interests and
-        learning journey.
-    </p>
+        <section class="hero">
+
+            <p class="hero-intro">Hello, I'm</p>
+
+            <h1>Nathaniel Baah.</h1>
+
+            <h2>Computer Science Student</h2>
+
+            <p class="hero-description">
+                I'm interested in software engineering,
+                machine learning and data systems.
+                I build projects, explore new technologies
+                and document what I learn along the way.
+            </p>
+
+            <div class="hero-actions">
+                <a class="btn btn-primary"
+                   th:href="@{/about}">
+                    More about me
+                </a>
+
+                <a class="btn btn-outline"
+                   href="https://github.com/natt-pb"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    GitHub
+                </a>
+            </div>
+
+        </section>
+
+        <section class="featured-projects">
+
+            <div class="section-heading">
+                <h2>Featured Projects</h2>
+
+                <p>
+                    A selection of my technical projects
+                    and upcoming work.
+                </p>
+            </div>
+
+            <div class="projects-grid">
+
+                <article class="project-card"
+                         th:each="project : ${featuredProjects}">
+
+                    <div class="project-header">
+
+                        <h3 th:text="${project.title}">
+                            Project Title
+                        </h3>
+
+                        <span class="project-status"
+                              th:text="${project.status}">
+                    Status
+                </span>
+
+                    </div>
+
+                    <p class="project-description"
+                       th:text="${project.description}">
+                        Project description
+                    </p>
+
+                    <div class="project-technologies">
+
+                <span class="technology-tag"
+                      th:each="technology : ${project.technologies}"
+                      th:text="${technology}">
+                    Technology
+                </span>
+
+                    </div>
+
+                    <a class="project-link"
+                       th:if="${project.githubUrl != null
+                       and !project.githubUrl.isEmpty()}"
+                       th:href="${project.githubUrl}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        View on GitHub &rarr;
+
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer th:replace="~{fragments/footer :: footer}">
+    </footer>
+
 
 </body>
 </html>
