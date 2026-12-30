@@ -6,8 +6,6 @@ const savedTheme = localStorage.getItem("theme");
 function applyTheme(theme) {
     root.setAttribute("data-theme", theme);
 
-    themeToggle.textContent =
-        theme === "dark" ? "☀" : "☾";
 
     themeToggle.setAttribute(
         "aria-label",
@@ -78,3 +76,79 @@ filterButtons.forEach(button => {
     });
 
 });
+
+// Responsive mobile navigation
+
+const menuToggle = document.getElementById("menu-toggle");
+const navLinks = document.getElementById("nav-links");
+
+if (menuToggle && navLinks) {
+
+    function setMenuState(isOpen) {
+
+        navLinks.classList.toggle("open", isOpen);
+
+        menuToggle.classList.toggle("active", isOpen);
+
+        menuToggle.setAttribute(
+            "aria-expanded",
+            String(isOpen)
+        );
+
+        menuToggle.setAttribute(
+            "aria-label",
+            isOpen
+                ? "Close navigation menu"
+                : "Open navigation menu"
+        );
+    }
+
+    menuToggle.addEventListener("click", () => {
+
+        const isOpen = navLinks.classList.contains("open");
+
+        setMenuState(!isOpen);
+    });
+
+    // Close the menu after selecting a link
+
+    navLinks.querySelectorAll("a").forEach(link => {
+
+        link.addEventListener("click", () => {
+            setMenuState(false);
+        });
+    });
+
+    // Close when clicking outside the menu
+
+    document.addEventListener("click", event => {
+
+        if (!navLinks.contains(event.target) &&
+            !menuToggle.contains(event.target)) {
+
+            setMenuState(false);
+        }
+    });
+
+    // Close when pressing Escape
+
+    document.addEventListener("keydown", event => {
+
+        if (event.key === "Escape" &&
+            navLinks.classList.contains("open")) {
+
+            setMenuState(false);
+            menuToggle.focus();
+        }
+    });
+
+    // Reset when switching to desktop
+
+    window.matchMedia("(max-width: 900px)")
+        .addEventListener("change", event => {
+
+            if (!event.matches) {
+                setMenuState(false);
+            }
+        });
+}

@@ -1,3 +1,5 @@
+/* === Theme and base styles === */
+
 :root {
     --bg-color: #101114;
     --surface-color: #18191d;
@@ -29,6 +31,7 @@ body {
     background-color: var(--bg-color);
     color: var(--text-color);
     line-height: 1.6;
+    transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 a {
@@ -42,7 +45,87 @@ a {
     margin: 0 auto;
 }
 
-/* Navigation */
+/* === Shared controls and headings === */
+
+.btn {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+.btn-primary {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-color);
+}
+
+.btn-outline {
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+}
+
+.btn-outline:hover {
+    background-color: var(--surface-color);
+}
+
+.page-heading {
+    padding: 70px 0 40px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.eyebrow {
+    color: var(--accent-color);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.page-heading h1 {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    letter-spacing: -1.5px;
+    margin-bottom: 12px;
+}
+
+.page-description {
+    color: var(--muted-color);
+    font-size: 1.1rem;
+}
+
+.section-heading {
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    color: var(--muted-color);
+}
+
+.section-actions {
+    margin-top: 30px;
+}
+
+.back-link {
+    display: inline-block;
+    color: var(--accent-color);
+    font-size: 0.9rem;
+    margin-bottom: 35px;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* === Navigation === */
 
 .site-header {
     border-bottom: 1px solid var(--border-color);
@@ -53,17 +136,21 @@ a {
     justify-content: space-between;
     align-items: center;
     min-height: 72px;
+    position: relative;
+    gap: 20px;
 }
 
 .logo {
     font-size: 1.5rem;
     font-weight: bold;
     letter-spacing: -1px;
+    white-space: nowrap;
 }
 
 .nav-links {
     display: flex;
-    gap: 28px;
+    align-items: center;
+    gap: 24px;
 }
 
 .nav-links a {
@@ -76,7 +163,93 @@ a {
     color: var(--text-color);
 }
 
-/* Hero section */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+#theme-toggle,
+#menu-toggle {
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+
+    width: 44px;
+    height: 44px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    color: inherit;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+#theme-toggle:hover,
+#menu-toggle:hover {
+    background-color: rgba(128, 128, 128, 0.12);
+}
+
+#theme-toggle svg,
+#menu-toggle svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+/* Theme icon visibility */
+
+#theme-toggle .sun-icon {
+    display: block;
+}
+
+#theme-toggle .moon-icon {
+    display: none;
+}
+
+[data-theme="dark"] #theme-toggle .sun-icon {
+    display: none;
+}
+
+[data-theme="dark"] #theme-toggle .moon-icon {
+    display: block;
+}
+
+/* Menu icon visibility */
+
+#menu-toggle .menu-icon {
+    display: block;
+}
+
+#menu-toggle .close-icon {
+    display: none;
+}
+
+#menu-toggle.active .menu-icon {
+    display: none;
+}
+
+#menu-toggle.active .close-icon {
+    display: block;
+}
+
+.menu-toggle {
+    flex-direction: column;
+    gap: 5px;
+}
+
+#menu-toggle {
+    display: none;
+}
+
+/* === Home === */
 
 .hero {
     padding: 100px 0;
@@ -115,91 +288,12 @@ a {
     gap: 16px;
 }
 
-/* Buttons */
-
-.btn {
-    display: inline-block;
-    padding: 12px 22px;
-    border-radius: 6px;
-    font-size: 0.95rem;
-    font-weight: 500;
-    transition: background-color 0.2s ease;
+.featured-projects {
+    padding: 40px 0 70px;
+    border-top: 1px solid var(--border-color);
 }
 
-.btn-primary {
-    background-color: var(--text-color);
-    color: var(--bg-color);
-}
-
-.btn-primary:hover {
-    background-color: var(--accent-color);
-}
-
-.btn-outline {
-    border: 1px solid var(--border-color);
-    color: var(--text-color);
-}
-
-.btn-outline:hover {
-    background-color: var(--surface-color);
-}
-
-/* Theme toggle */
-
-.theme-toggle {
-    background: transparent;
-    border: 1px solid var(--border-color);
-    color: var(--text-color);
-    border-radius: 6px;
-    width: 36px;
-    height: 36px;
-    font-size: 1.2rem;
-    cursor: pointer;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.theme-toggle:hover {
-    background-color: var(--surface-color);
-}
-
-.nav-links {
-    align-items: center;
-}
-
-body {
-    transition: background-color 0.25s ease,
-    color 0.25s ease;
-}
-
-/* General page headings */
-
-.page-heading {
-    padding: 70px 0 40px;
-    border-bottom: 1px solid var(--border-color);
-}
-
-.eyebrow {
-    color: var(--accent-color);
-    font-size: 0.8rem;
-    letter-spacing: 2px;
-    margin-bottom: 12px;
-}
-
-.page-heading h1 {
-    font-size: clamp(2.5rem, 5vw, 3.5rem);
-    letter-spacing: -1.5px;
-    margin-bottom: 12px;
-}
-
-.page-description {
-    color: var(--muted-color);
-    font-size: 1.1rem;
-}
-
-/* About page */
+/* === About === */
 
 .about-page {
     max-width: 900px;
@@ -279,94 +373,70 @@ body {
     font-size: 0.9rem;
 }
 
-/* Footer */
+/* === Projects === */
 
-.site-footer {
-    border-top: 1px solid var(--border-color);
-    padding: 25px 0;
-    margin-top: 40px;
-    color: var(--muted-color);
-    font-size: 0.9rem;
+/* Projects catalogue */
+
+.projects-catalogue {
+    padding: 35px 0 70px;
 }
 
-/* Responsive design */
+/* Project category filters */
 
-@media (max-width: 768px) {
-
-    .hero {
-        padding: 65px 0;
-    }
-
-    .hero h2 {
-        font-size: 1.2rem;
-    }
-
-    .hero-description {
-        font-size: 1rem;
-    }
-
-    .nav-links {
-        gap: 16px;
-    }
-
-    .page-heading {
-        padding: 45px 0 30px;
-    }
-
-    .interests-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .about-section {
-        padding: 25px 0;
-    }
-}
-
-@media (max-width: 480px) {
-
-    .navbar {
-        min-height: 64px;
-    }
-
-    .nav-links {
-        gap: 12px;
-    }
-
-    .nav-links a {
-        font-size: 0.85rem;
-    }
-
-    .hero {
-        padding: 50px 0;
-    }
-
-    .hero-actions {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .btn {
-        text-align: center;
-    }
-}
-/* Featured projects */
-
-.featured-projects {
-    padding: 40px 0 70px;
-    border-top: 1px solid var(--border-color);
-}
-
-.section-heading {
+.project-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
     margin-bottom: 30px;
 }
 
-.section-heading h2 {
-    font-size: 1.8rem;
-    margin-bottom: 8px;
+.filter-btn {
+    font-family: inherit;
+    font-size: 0.85rem;
+    padding: 9px 16px;
+
+    background-color: var(--surface-color);
+    color: var(--muted-color);
+
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
 }
 
-.section-heading p {
+.filter-btn:hover {
+    border-color: var(--accent-color);
+    color: var(--text-color);
+}
+
+.filter-btn.active {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: var(--bg-color);
+}
+
+.filter-btn:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 3px;
+}
+
+/* Hidden project cards */
+
+.project-card[hidden],
+.no-projects[hidden] {
+    display: none;
+}
+
+/* Empty category message */
+
+.no-projects {
+    text-align: center;
     color: var(--muted-color);
+    padding: 50px 20px;
 }
 
 /* Project grid */
@@ -454,95 +524,6 @@ body {
     text-decoration: underline;
 }
 
-/* Responsive projects */
-
-@media (max-width: 768px) {
-
-    .projects-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .featured-projects {
-        padding: 30px 0 45px;
-    }
-
-    .project-card {
-        padding: 20px;
-    }
-}
-
-/* Project category filters */
-
-.project-filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 30px;
-}
-
-.filter-btn {
-    font-family: inherit;
-    font-size: 0.85rem;
-    padding: 9px 16px;
-
-    background-color: var(--surface-color);
-    color: var(--muted-color);
-
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
-
-    cursor: pointer;
-
-    transition: background-color 0.2s ease,
-    color 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.filter-btn:hover {
-    border-color: var(--accent-color);
-    color: var(--text-color);
-}
-
-.filter-btn.active {
-    background-color: var(--accent-color);
-    border-color: var(--accent-color);
-    color: var(--bg-color);
-}
-
-.filter-btn:focus-visible {
-    outline: 2px solid var(--accent-color);
-    outline-offset: 3px;
-}
-
-/* Hidden project cards */
-
-.project-card[hidden],
-.no-projects[hidden] {
-    display: none;
-}
-
-/* Empty category message */
-
-.no-projects {
-    text-align: center;
-    color: var(--muted-color);
-    padding: 50px 20px;
-}
-
-/* Mobile filters */
-
-@media (max-width: 480px) {
-
-    .project-filters {
-        gap: 8px;
-    }
-
-    .filter-btn {
-        font-size: 0.8rem;
-        padding: 8px 12px;
-    }
-}
-
 /* Project card actions */
 
 .project-actions {
@@ -557,33 +538,12 @@ body {
     color: var(--accent-color);
 }
 
-.section-actions {
-    margin-top: 30px;
-}
-
-/* Projects catalogue */
-
-.projects-catalogue {
-    padding: 35px 0 70px;
-}
-
-/* Project detail page */
+/* === Project details === */
 
 .project-detail-page {
     max-width: 850px;
     padding-top: 40px;
     padding-bottom: 60px;
-}
-
-.back-link {
-    display: inline-block;
-    color: var(--accent-color);
-    font-size: 0.9rem;
-    margin-bottom: 35px;
-}
-
-.back-link:hover {
-    text-decoration: underline;
 }
 
 .project-detail-heading {
@@ -636,61 +596,7 @@ body {
     white-space: pre-line;
 }
 
-/* Responsive project pages */
-
-@media (max-width: 768px) {
-
-    .projects-catalogue {
-        padding: 25px 0 45px;
-    }
-
-    .project-detail-page {
-        padding-top: 25px;
-        padding-bottom: 35px;
-    }
-
-    .detail-section {
-        padding: 25px 0;
-    }
-
-    .back-link {
-        margin-bottom: 25px;
-    }
-}
-
-/* Error pages */
-
-.error-page {
-    min-height: 65vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 50px 0;
-}
-
-.error-code {
-    font-size: clamp(5rem, 15vw, 10rem);
-    font-weight: bold;
-    line-height: 1;
-    color: var(--accent-color);
-    letter-spacing: -5px;
-}
-
-.error-page h1 {
-    font-size: 2rem;
-    margin: 20px 0;
-}
-
-.error-page > p:not(.error-code) {
-    max-width: 500px;
-    color: var(--muted-color);
-    margin-bottom: 30px;
-}
-/* =========================
-   Article Listing Pages
-   ========================= */
+/* === Article listings === */
 
 .articles-page {
     padding-top: 60px;
@@ -780,9 +686,7 @@ body {
     border-radius: 12px;
 }
 
-/* =========================
-   Article Detail Page
-   ========================= */
+/* === Article details === */
 
 .article-detail-page {
     max-width: 850px;
@@ -837,9 +741,7 @@ body {
     text-decoration: none;
 }
 
-/* =========================
-   Markdown Typography
-   ========================= */
+/* === Markdown typography === */
 
 .article-content {
     font-size: 1.05rem;
@@ -949,4 +851,171 @@ body {
     background: transparent;
     white-space: pre;
     overflow-wrap: normal;
+}
+
+/* === Error pages === */
+
+.error-page {
+    min-height: 65vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 0;
+}
+
+.error-code {
+    font-size: clamp(5rem, 15vw, 10rem);
+    font-weight: bold;
+    line-height: 1;
+    color: var(--accent-color);
+    letter-spacing: -5px;
+}
+
+.error-page h1 {
+    font-size: 2rem;
+    margin: 20px 0;
+}
+
+.error-page > p:not(.error-code) {
+    max-width: 500px;
+    color: var(--muted-color);
+    margin-bottom: 30px;
+}
+
+/* === Footer === */
+
+.site-footer {
+    border-top: 1px solid var(--border-color);
+    padding: 25px 0;
+    margin-top: 40px;
+    color: var(--muted-color);
+    font-size: 0.9rem;
+}
+
+/* === Responsive layouts === */
+
+@media (max-width: 900px) {
+    #menu-toggle {
+        display: inline-flex;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 16px;
+        background-color: var(--bg-color);
+        border: 1px solid var(--border-color);
+        border-radius: 0 0 12px 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 14px 16px;
+        border-radius: 6px;
+    }
+
+    .nav-links a:hover {
+        background-color: rgba(128, 128, 128, 0.1);
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        padding: 65px 0;
+    }
+
+    .hero h2 {
+        font-size: 1.2rem;
+    }
+
+    .hero-description {
+        font-size: 1rem;
+    }
+
+    .page-heading {
+        padding: 45px 0 30px;
+    }
+
+    .interests-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-section {
+        padding: 25px 0;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .featured-projects {
+        padding: 30px 0 45px;
+    }
+
+    .project-card {
+        padding: 20px;
+    }
+
+    .projects-catalogue {
+        padding: 25px 0 45px;
+    }
+
+    .project-detail-page {
+        padding-top: 25px;
+        padding-bottom: 35px;
+    }
+
+    .detail-section {
+        padding: 25px 0;
+    }
+
+    .back-link {
+        margin-bottom: 25px;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        min-height: 64px;
+    }
+
+    .nav-links a {
+        font-size: 0.85rem;
+    }
+
+    .hero {
+        padding: 50px 0;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn {
+        text-align: center;
+    }
+
+    .project-filters {
+        gap: 8px;
+    }
+
+    .filter-btn {
+        font-size: 0.8rem;
+        padding: 8px 12px;
+    }
 }

@@ -2,29 +2,110 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <body>
 
-<header class="site-header" th:fragment="navbar">
+<header th:fragment="navbar" class="site-header">
 
-    <div class="container navbar">
+    <nav class="navbar container"
+         aria-label="Main navigation">
 
-        <a class="logo" th:href="@{/}">NB.</a>
+        <a class="logo" th:href="@{/}">
+            Nathaniel Baah
+        </a>
 
-        <nav class="nav-links">
+        <div class="nav-links" id="nav-links">
+
             <a th:href="@{/}">Home</a>
             <a th:href="@{/projects}">Projects</a>
             <a th:href="@{/blog}">Blog</a>
             <a th:href="@{/notes}">Learning Notes</a>
             <a th:href="@{/about}">About</a>
 
+        </div>
+
+        <div class="nav-actions">
 
             <button id="theme-toggle"
-                    class="theme-toggle"
+                    class="icon-button"
                     type="button"
-                    aria-label="Switch to light mode">
-                ☀
-            </button>
-        </nav>
+                    aria-label="Toggle theme">
 
-    </div>
+                <svg class="sun-icon"
+                     xmlns="http://www.w3.org/2000/svg"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <circle cx="12" cy="12" r="4"/>
+
+                    <path d="M12 2v2
+                     M12 20v2
+                     M4.93 4.93l1.42 1.42
+                     M17.65 17.65l1.42 1.42
+                     M2 12h2
+                     M20 12h2
+                     M4.93 19.07l1.42-1.42
+                     M17.65 6.35l1.42-1.42"/>
+                </svg>
+
+                <svg class="moon-icon"
+                     xmlns="http://www.w3.org/2000/svg"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M20.9 13.35
+                     A9 9 0 0 1 10.65 3.1
+                     A9 9 0 1 0 20.9 13.35Z"/>
+                </svg>
+
+            </button>
+
+            <button id="menu-toggle"
+                    class="icon-button menu-toggle"
+                    type="button"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="nav-links">
+
+                <svg class="menu-icon"
+                     xmlns="http://www.w3.org/2000/svg"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     aria-hidden="true">
+
+                    <path d="M4 6h16
+                     M4 12h16
+                     M4 18h16"/>
+                </svg>
+
+                <svg class="close-icon"
+                     xmlns="http://www.w3.org/2000/svg"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     aria-hidden="true">
+
+                    <path d="M6 6l12 12
+                     M18 6L6 18"/>
+                </svg>
+
+            </button>
+
+        </div>
+
+    </nav>
 
 </header>
 
