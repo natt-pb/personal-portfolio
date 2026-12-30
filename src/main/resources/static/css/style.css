@@ -542,3 +542,149 @@ body {
         padding: 8px 12px;
     }
 }
+
+/* Project card actions */
+
+.project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border-color);
+}
+
+.project-header h3 a:hover {
+    color: var(--accent-color);
+}
+
+.section-actions {
+    margin-top: 30px;
+}
+
+/* Projects catalogue */
+
+.projects-catalogue {
+    padding: 35px 0 70px;
+}
+
+/* Project detail page */
+
+.project-detail-page {
+    max-width: 850px;
+    padding-top: 40px;
+    padding-bottom: 60px;
+}
+
+.back-link {
+    display: inline-block;
+    color: var(--accent-color);
+    font-size: 0.9rem;
+    margin-bottom: 35px;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.project-detail-heading {
+    padding-bottom: 35px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.project-detail-heading h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+    margin-bottom: 20px;
+}
+
+.project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.project-category {
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    color: var(--accent-color);
+}
+
+.detail-section {
+    padding: 35px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.detail-section:last-child {
+    border-bottom: none;
+}
+
+.detail-section h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+.detail-section p {
+    color: var(--muted-color);
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.project-overview {
+    white-space: pre-line;
+}
+
+/* Responsive project pages */
+
+@media (max-width: 768px) {
+
+    .projects-catalogue {
+        padding: 25px 0 45px;
+    }
+
+    .project-detail-page {
+        padding-top: 25px;
+        padding-bottom: 35px;
+    }
+
+    .detail-section {
+        padding: 25px 0;
+    }
+
+    .back-link {
+        margin-bottom: 25px;
+    }
+}
+
+/* Error pages */
+
+.error-page {
+    min-height: 65vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 0;
+}
+
+.error-code {
+    font-size: clamp(5rem, 15vw, 10rem);
+    font-weight: bold;
+    line-height: 1;
+    color: var(--accent-color);
+    letter-spacing: -5px;
+}
+
+.error-page h1 {
+    font-size: 2rem;
+    margin: 20px 0;
+}
+
+.error-page > p:not(.error-code) {
+    max-width: 500px;
+    color: var(--muted-color);
+    margin-bottom: 30px;
+}

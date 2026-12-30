@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<article th:fragment="card(project)"
+         class="project-card"
+         th:attr="data-category=${project.category.name()}">
+
+    <div class="project-header">
+
+        <h3>
+            <a th:href="@{/projects/{slug}(slug=${project.slug})}"
+               th:text="${project.title}">
+                Project Title
+            </a>
+        </h3>
+
+        <span class="project-status"
+              th:text="${project.status}">
+            Status
+        </span>
+
+    </div>
+
+    <p class="project-description"
+       th:text="${project.description}">
+        Project description
+    </p>
+
+    <div class="project-technologies">
+
+        <span class="technology-tag"
+              th:each="technology : ${project.technologies}"
+              th:text="${technology}">
+            Technology
+        </span>
+
+    </div>
+
+    <div class="project-actions">
+
+        <a class="project-link"
+           th:href="@{/projects/{slug}(slug=${project.slug})}">
+            View Project &rarr;
+        </a>
+
+        <a class="project-link"
+           th:if="${project.githubUrl != null
+                   and !project.githubUrl.isEmpty()}"
+           th:href="${project.githubUrl}"
+           target="_blank"
+           rel="noopener noreferrer">
+            GitHub &nearr;
+        </a>
+
+    </div>
+
+</article>
+
+</body>
+</html>

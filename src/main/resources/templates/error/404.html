@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head('Page Not Found | Nathaniel Baah')}">
+</head>
+
+<body>
+
+<header th:replace="~{fragments/navbar :: navbar}">
+</header>
+
+<main class="container error-page">
+
+    <p class="error-code">404</p>
+
+    <h1>Page not found.</h1>
+
+    <p>
+        The page or project you're looking for
+        doesn't exist or may have been moved.
+    </p>
+
+    <div class="hero-actions">
+
+        <a class="btn btn-primary"
+           th:href="@{/}">
+            Back to Home
+        </a>
+
+        <a class="btn btn-outline"
+           th:href="@{/projects}">
+            Browse Projects
+        </a>
+
+    </div>
+
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}">
+</footer>
+
+</body>
+</html>

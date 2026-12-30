@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="filters"
+     class="project-filters"
+     role="group"
+     aria-label="Filter projects by category">
+
+    <button type="button"
+            class="filter-btn active"
+            data-filter="ALL"
+            aria-pressed="true">
+        All
+    </button>
+
+    <button type="button"
+            class="filter-btn"
+            data-filter="SOFTWARE_ENGINEERING"
+            aria-pressed="false">
+        SE
+    </button>
+
+    <button type="button"
+            class="filter-btn"
+            data-filter="MACHINE_LEARNING"
+            aria-pressed="false">
+        ML
+    </button>
+
+    <button type="button"
+            class="filter-btn"
+            data-filter="DATA_ENGINEERING"
+            aria-pressed="false">
+        Data Engineering
+    </button>
+
+    <button type="button"
+            class="filter-btn"
+            data-filter="EMBEDDED_SYSTEMS"
+            aria-pressed="false">
+        Embedded Systems
+    </button>
+
+</div>
+
+</body>
+</html>

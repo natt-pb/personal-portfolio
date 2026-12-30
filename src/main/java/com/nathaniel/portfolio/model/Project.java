@@ -10,8 +10,12 @@ public class Project {
     private final String githubUrl;
     private final boolean featured;
     private final ProjectCategory category;
+    private final String slug;
+    private final String overview;
 
     public Project(String title,
+                   String slug,
+                   String overview,
                    String description,
                    List<String> technologies,
                    String status,
@@ -19,8 +23,10 @@ public class Project {
                    boolean featured,
                    ProjectCategory category) {
 
+        this.slug = slug;
         this.title = title;
         this.description = description;
+        this.overview = overview;
         this.technologies = List.copyOf(technologies);
         this.status = status;
         this.githubUrl = githubUrl;
@@ -28,6 +34,12 @@ public class Project {
         this.category =category;
     }
 
+    public String getSlug() {
+        return slug;
+    }
+    public String getOverview() {
+        return overview;
+    }
     public String getTitle() {
         return title;
     }

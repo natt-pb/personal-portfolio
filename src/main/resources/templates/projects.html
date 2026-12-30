@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head('Projects | Nathaniel Baah')}">
+</head>
+
+<body>
+
+<header th:replace="~{fragments/navbar :: navbar}">
+</header>
+
+<main class="container projects-page">
+
+    <section class="page-heading">
+
+        <p class="eyebrow">MY WORK</p>
+
+        <h1>Projects.</h1>
+
+        <p class="page-description">
+            Exploring software engineering, machine learning,
+            data engineering and embedded systems through
+            practical projects.
+        </p>
+
+    </section>
+
+    <section class="projects-catalogue">
+
+        <div th:replace="~{fragments/project-filters :: filters}">
+        </div>
+
+        <div class="projects-grid">
+
+            <th:block th:each="project : ${projects}">
+
+                <article th:replace="~{fragments/project-card :: card(${project})}">
+                </article>
+
+            </th:block>
+
+        </div>
+
+        <p id="no-projects"
+           class="no-projects"
+           role="status"
+           hidden>
+            No projects in this category yet.
+        </p>
+
+    </section>
+
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}">
+</footer>
+
+</body>
+</html>

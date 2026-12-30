@@ -51,93 +51,17 @@
                 </p>
             </div>
 
-            <div class="project-filters"
-                 role="group"
-                 aria-label="Filter projects by category">
-
-                <button type="button"
-                        class="filter-btn active"
-                        data-filter="ALL"
-                        aria-pressed="true">
-                    All
-                </button>
-
-                <button type="button"
-                        class="filter-btn"
-                        data-filter="SOFTWARE_ENGINEERING"
-                        aria-pressed="false">
-                    SE
-                </button>
-
-                <button type="button"
-                        class="filter-btn"
-                        data-filter="MACHINE_LEARNING"
-                        aria-pressed="false">
-                    ML
-                </button>
-
-                <button type="button"
-                        class="filter-btn"
-                        data-filter="DATA_ENGINEERING"
-                        aria-pressed="false">
-                    Data Engineering
-                </button>
-
-                <button type="button"
-                        class="filter-btn"
-                        data-filter="EMBEDDED_SYSTEMS"
-                        aria-pressed="false">
-                    Embedded Systems
-                </button>
-
+            <div th:replace="~{fragments/project-filters :: filters}">
             </div>
 
             <div class="projects-grid">
 
-                <article class="project-card"
-                         th:each="project : ${featuredProjects}"
-                        th:attr="data-category=${project.category.name()}">
+                <th:block th:each="project : ${featuredProjects}">
 
-                    <div class="project-header">
+                    <article th:replace="~{fragments/project-card :: card(${project})}">
+                    </article>
 
-                        <h3 th:text="${project.title}">
-                            Project Title
-                        </h3>
-
-                        <span class="project-status"
-                              th:text="${project.status}">
-                    Status
-                </span>
-
-                    </div>
-
-                    <p class="project-description"
-                       th:text="${project.description}">
-                        Project description
-                    </p>
-
-                    <div class="project-technologies">
-
-                <span class="technology-tag"
-                      th:each="technology : ${project.technologies}"
-                      th:text="${technology}">
-                    Technology
-                </span>
-
-                    </div>
-
-                    <a class="project-link"
-                       th:if="${project.githubUrl != null
-                       and !project.githubUrl.isEmpty()}"
-                       th:href="${project.githubUrl}"
-                       target="_blank"
-                       rel="noopener noreferrer">
-
-                        View on GitHub &rarr;
-
-                    </a>
-
-                </article>
+                </th:block>
 
             </div>
 
@@ -147,6 +71,15 @@
                hidden>
                 No projects in this category yet.
             </p>
+
+            <div class="section-actions">
+
+                <a class="btn btn-outline"
+                   th:href="@{/projects}">
+                    View All Projects &rarr;
+                </a>
+
+            </div>
 
         </section>
 

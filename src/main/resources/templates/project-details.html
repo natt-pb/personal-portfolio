@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head(${project.title + ' | Nathaniel Baah'})}">
+</head>
+
+<body>
+
+<header th:replace="~{fragments/navbar :: navbar}">
+</header>
+
+<main class="container project-detail-page">
+
+    <a class="back-link" th:href="@{/projects}">
+        &larr; Back to Projects
+    </a>
+
+    <section class="project-detail-heading">
+
+        <p class="eyebrow">PROJECT DETAILS</p>
+
+        <h1 th:text="${project.title}">
+            Project Title
+        </h1>
+
+        <p class="page-description"
+           th:text="${project.description}">
+            Project description
+        </p>
+
+        <div class="project-meta">
+
+            <span class="project-status"
+                  th:text="${project.status}">
+                Status
+            </span>
+
+            <span class="project-category"
+                  th:text="${#strings.replace(project.category.name(), '_', ' ')}">
+                Category
+            </span>
+
+        </div>
+
+    </section>
+
+    <section class="detail-section">
+
+        <h2>Overview</h2>
+
+        <p class="project-overview"
+           th:text="${project.overview}">
+            Project overview
+        </p>
+
+    </section>
+
+    <section class="detail-section">
+
+        <h2>Technologies Used</h2>
+
+        <div class="project-technologies">
+
+            <span class="technology-tag"
+                  th:each="technology : ${project.technologies}"
+                  th:text="${technology}">
+                Technology
+            </span>
+
+        </div>
+
+    </section>
+
+    <section class="detail-section"
+             th:if="${project.githubUrl != null
+                     and !project.githubUrl.isEmpty()}">
+
+        <h2>Source Code</h2>
+
+        <p>Explore the source code and implementation on GitHub.</p>
+
+        <a class="btn btn-outline"
+           th:href="${project.githubUrl}"
+           target="_blank"
+           rel="noopener noreferrer">
+            View Repository &nearr;
+        </a>
+
+    </section>
+
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}">
+</footer>
+
+</body>
+</html>

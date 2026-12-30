@@ -34,7 +34,7 @@ themeToggle.addEventListener("click", function () {
 // Project category filtering
 
 const filterButtons = document.querySelectorAll(".filter-btn");
-const projectCards = document.querySelectorAll(".featured-projects .project-card");
+const projectCards = document.querySelectorAll(".projects-grid .project-card");
 const noProjectsMessage = document.getElementById("no-projects");
 
 filterButtons.forEach(button => {
