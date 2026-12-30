@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head ::
+      head(${article.title + ' | Nathaniel Baah'})}">
+</head>
+
+<body>
+
+<header th:replace="~{fragments/navbar :: navbar}">
+</header>
+
+<main class="container article-detail-page">
+
+    <a class="back-link"
+       th:href="@{${basePath}}"
+       th:text="${'← ' + backLabel}">
+    </a>
+
+    <article class="article-detail">
+
+        <header class="article-header">
+
+            <p class="eyebrow"
+               th:text="${article.type.name() == 'BLOG'
+                   ? 'BLOG' : 'LEARNING NOTE'}">
+            </p>
+
+            <h1 th:text="${article.title}"></h1>
+
+            <p class="article-subtitle"
+               th:text="${article.description}">
+            </p>
+
+            <div class="article-detail-meta">
+
+                <time th:datetime="${article.publishedDate}"
+                      th:text="${#temporals.format(
+                          article.publishedDate,
+                          'MMMM d, yyyy')}">
+                </time>
+
+                <span>·</span>
+
+                <span th:text="${readingTime + ' min read'}">
+                </span>
+
+            </div>
+
+            <div class="article-tags">
+
+                <span class="article-tag"
+                      th:each="tag : ${article.tags}"
+                      th:text="${tag}">
+                </span>
+
+            </div>
+
+        </header>
+
+        <div class="article-content"
+             th:utext="${content}">
+        </div>
+
+        <footer class="article-end">
+
+            <p>Thanks for reading.</p>
+
+            <a th:href="@{${basePath}}"
+               th:text="${'← ' + backLabel}">
+            </a>
+
+        </footer>
+
+    </article>
+
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}">
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+
+<script>
+    if (window.hljs) {
+        hljs.highlightAll();
+    }
+</script>
+</body>
+</html>

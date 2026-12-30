@@ -1,0 +1,38 @@
+<article xmlns:th="http://www.thymeleaf.org"
+         th:fragment="card(article, basePath)"
+         class="article-card">
+
+    <div class="article-meta">
+
+        <time th:datetime="${article.publishedDate}"
+              th:text="${#temporals.format(
+                  article.publishedDate, 'MMMM d, yyyy')}">
+        </time>
+
+    </div>
+
+    <h2 class="article-title">
+        <a th:href="@{${basePath + '/' + article.slug}}"
+           th:text="${article.title}">
+        </a>
+    </h2>
+
+    <p class="article-description"
+       th:text="${article.description}">
+    </p>
+
+    <div class="article-tags">
+
+        <span class="article-tag"
+              th:each="tag : ${article.tags}"
+              th:text="${tag}">
+        </span>
+
+    </div>
+
+    <a class="article-link"
+       th:href="@{${basePath + '/' + article.slug}}">
+        Read article &rarr;
+    </a>
+
+</article>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head ::
+      head(${pageTitle + ' | Nathaniel Baah'})}">
+</head>
+
+<body>
+
+<header th:replace="~{fragments/navbar :: navbar}">
+</header>
+
+<main class="container articles-page">
+
+    <section class="page-heading">
+
+        <p class="eyebrow"
+           th:text="${eyebrow}">
+        </p>
+
+        <h1 th:text="${pageTitle}"></h1>
+
+        <p class="page-description"
+           th:text="${pageDescription}">
+        </p>
+
+    </section>
+
+    <section class="articles-section">
+
+        <div class="articles-grid">
+
+            <th:block th:each="article : ${articles}">
+
+                <article th:replace="~{
+                    fragments/article-card ::
+                    card(${article}, ${basePath})
+                }">
+                </article>
+
+            </th:block>
+
+        </div>
+
+        <div class="empty-state"
+             th:if="${#lists.isEmpty(articles)}">
+
+            <h2>No articles yet</h2>
+
+            <p>
+                New content will be published soon.
+                Check back later.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}">
+</footer>
+
+</body>
+</html>
