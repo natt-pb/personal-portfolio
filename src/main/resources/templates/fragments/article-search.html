@@ -1,0 +1,80 @@
+<section xmlns:th="http://www.thymeleaf.org"
+         th:fragment="search"
+         class="article-search">
+
+    <form method="get"
+          th:action="@{${basePath}}"
+          class="search-form"
+          role="search">
+
+        <div class="search-input-wrapper">
+
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round"
+                 aria-hidden="true">
+
+                <circle cx="11" cy="11" r="7"/>
+                <path d="m20 20-4-4"/>
+
+            </svg>
+
+            <input type="search"
+                   name="q"
+                   id="article-query"
+                   th:value="${query}"
+                   placeholder="Search articles..."
+                   aria-label="Search articles">
+
+        </div>
+
+        <input type="hidden"
+               name="tag"
+               th:value="${selectedTag}">
+
+        <button type="submit"
+                class="search-button">
+            Search
+        </button>
+
+        <a th:href="@{${basePath}}"
+           class="clear-search">
+            Clear
+        </a>
+
+    </form>
+
+    <div class="tag-filters"
+         aria-label="Filter articles by tag">
+
+        <a th:href="@{${basePath}(q=${query})}"
+           class="tag-filter"
+           th:classappend="${selectedTag.isEmpty()
+               ? 'active' : ''}"
+           th:attr="aria-current=${selectedTag.isEmpty()
+               ? 'true' : null}">
+            All
+        </a>
+
+        <a th:each="tag : ${availableTags}"
+           th:href="@{${basePath}(q=${query},tag=${tag})}"
+           th:text="${tag}"
+           class="tag-filter"
+           th:classappend="${tag.equalsIgnoreCase(selectedTag)
+               ? 'active' : ''}"
+           th:attr="aria-current=${tag.equalsIgnoreCase(selectedTag)
+               ? 'true' : null}">
+        </a>
+
+    </div>
+
+    <p class="search-results-count"
+       th:text="${resultCount == 1
+           ? '1 article found'
+           : resultCount + ' articles found'}">
+    </p>
+
+</section>

@@ -11,6 +11,9 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import java.util.List;
 
 @Controller
 public class ArticleController {
@@ -26,50 +29,94 @@ public class ArticleController {
         this.markdownService = markdownService;
     }
 
-    @GetMapping("/blog")
-    public String blog(Model model) {
+    private String renderArticleListing(
+            ArticleType type,
+            String query,
+            String tag,
+            Model model) {
+
+        boolean isBlog = type == ArticleType.BLOG;
+
+        query = query.strip();
+        tag = tag.strip();
+
+        List<Article> articles =
+                articleService.searchArticles(
+                        type,
+                        query,
+                        tag
+                );
+
+        model.addAttribute("articles", articles);
 
         model.addAttribute(
-                "articles",
-                articleService.getArticlesByType(
-                        ArticleType.BLOG
-                )
+                "availableTags",
+                articleService.getTagsByType(type)
         );
 
-        model.addAttribute("pageTitle", "Blog");
-        model.addAttribute("eyebrow", "MY THOUGHTS");
-        model.addAttribute("basePath", "/blog");
+        model.addAttribute("query", query);
+        model.addAttribute("selectedTag", tag);
+        model.addAttribute("resultCount", articles.size());
+
+        model.addAttribute(
+                "pageTitle",
+                isBlog ? "Blog" : "Learning Notes"
+        );
+
+        model.addAttribute(
+                "eyebrow",
+                isBlog ? "MY THOUGHTS" : "CONTINUOUS LEARNING"
+        );
+
+        model.addAttribute(
+                "basePath",
+                isBlog ? "/blog" : "/notes"
+        );
 
         model.addAttribute(
                 "pageDescription",
-                "Articles on software engineering, data systems, "
-                        + "technology and my experiences building projects."
+                isBlog
+                        ? "Articles on software engineering, data systems, technology and my experiences building projects."
+                        : "A growing collection of technical concepts, study notes and things I learn along the way."
         );
 
         return "articles";
     }
 
+    @GetMapping("/blog")
+    public String blog(
+            @RequestParam(name = "q", defaultValue = "")
+            String query,
+
+            @RequestParam(name = "tag", defaultValue = "")
+            String tag,
+
+            Model model) {
+
+        return renderArticleListing(
+                ArticleType.BLOG,
+                query,
+                tag,
+                model
+        );
+    }
+
     @GetMapping("/notes")
-    public String notes(Model model) {
+    public String notes(
+            @RequestParam(name = "q", defaultValue = "")
+            String query,
 
-        model.addAttribute(
-                "articles",
-                articleService.getArticlesByType(
-                        ArticleType.NOTE
-                )
+            @RequestParam(name = "tag", defaultValue = "")
+            String tag,
+
+            Model model) {
+
+        return renderArticleListing(
+                ArticleType.NOTE,
+                query,
+                tag,
+                model
         );
-
-        model.addAttribute("pageTitle", "Learning Notes");
-        model.addAttribute("eyebrow", "CONTINUOUS LEARNING");
-        model.addAttribute("basePath", "/notes");
-
-        model.addAttribute(
-                "pageDescription",
-                "A growing collection of technical concepts, "
-                        + "study notes and things I learn along the way."
-        );
-
-        return "articles";
     }
 
     @GetMapping("/blog/{slug}")
@@ -132,6 +179,14 @@ public class ArticleController {
                 type == ArticleType.BLOG
                         ? "Back to Blog"
                         : "Back to Learning Notes"
+        );
+
+        model.addAttribute(
+                "relatedArticles",
+                articleService.getRelatedArticles(
+                        article,
+                        3
+                )
         );
 
         return "article-details";

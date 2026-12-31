@@ -75,6 +75,34 @@
 
     </article>
 
+    <section class="related-articles"
+             th:if="${!#lists.isEmpty(relatedArticles)}"
+             aria-labelledby="related-heading">
+
+        <h2 id="related-heading">
+            Related Articles
+        </h2>
+
+        <p class="related-description">
+            Continue exploring similar topics.
+        </p>
+
+        <div class="articles-grid">
+
+            <th:block th:each="related : ${relatedArticles}">
+
+                <article th:replace="~{
+                fragments/article-card ::
+                card(${related}, ${basePath})
+            }">
+                </article>
+
+            </th:block>
+
+        </div>
+
+    </section>
+
 </main>
 
 <footer th:replace="~{fragments/footer :: footer}">

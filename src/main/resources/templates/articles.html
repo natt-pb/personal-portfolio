@@ -27,6 +27,11 @@
 
     </section>
 
+    <section th:replace="~{
+    fragments/article-search :: search
+    }">
+    </section>
+
     <section class="articles-section">
 
         <div class="articles-grid">
@@ -46,12 +51,16 @@
         <div class="empty-state"
              th:if="${#lists.isEmpty(articles)}">
 
-            <h2>No articles yet</h2>
+            <h2>No matching articles</h2>
 
             <p>
-                New content will be published soon.
-                Check back later.
+                Try a different search keyword or select another tag
             </p>
+
+            <a th:href="@{${basePath}}"
+               class="article-link">
+                Clear all filters
+            </a>
 
         </div>
 
