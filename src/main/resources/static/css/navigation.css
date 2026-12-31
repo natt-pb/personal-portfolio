@@ -1,0 +1,130 @@
+/* === Navigation === */
+
+.site-header {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 72px;
+    position: relative;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: -1px;
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.nav-links a {
+    color: var(--muted-color);
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+}
+
+.nav-links a.active {
+    color: var(--accent-color);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+.nav-links a:hover {
+    color: var(--text-color);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+#theme-toggle,
+#menu-toggle {
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+
+    width: 44px;
+    height: 44px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    color: inherit;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+#theme-toggle:hover,
+#menu-toggle:hover {
+    background-color: rgba(128, 128, 128, 0.12);
+}
+
+#theme-toggle svg,
+#menu-toggle svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+/* Theme icon visibility */
+
+#theme-toggle .sun-icon {
+    display: block;
+}
+
+#theme-toggle .moon-icon {
+    display: none;
+}
+
+[data-theme="dark"] #theme-toggle .sun-icon {
+    display: none;
+}
+
+[data-theme="dark"] #theme-toggle .moon-icon {
+    display: block;
+}
+
+/* Menu icon visibility */
+
+#menu-toggle .menu-icon {
+    display: block;
+}
+
+#menu-toggle .close-icon {
+    display: none;
+}
+
+#menu-toggle.active .menu-icon {
+    display: none;
+}
+
+#menu-toggle.active .close-icon {
+    display: block;
+}
+
+.menu-toggle {
+    flex-direction: column;
+    gap: 5px;
+}
+
+#menu-toggle {
+    display: none;
+}

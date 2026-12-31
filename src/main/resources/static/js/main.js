@@ -3,10 +3,8 @@ const root = document.documentElement;
 const highlightLight = document.getElementById("highlight-light");
 const highlightDark = document.getElementById("highlight-dark");
 
-const savedTheme = localStorage.getItem("theme");
-
 function applyTheme(theme) {
-    root.setAttribute("data-theme", theme);
+    root.dataset.theme = theme;
     const isDark = theme === "dark";
 
     if (highlightLight && highlightDark) {
@@ -14,7 +12,7 @@ function applyTheme(theme) {
         highlightDark.disabled = !isDark;
     }
 
-    themeToggle.setAttribute(
+    themeToggle?.setAttribute(
         "aria-label",
         isDark
             ? "Switch to light mode"
@@ -22,18 +20,22 @@ function applyTheme(theme) {
     );
 }
 
-applyTheme(savedTheme === "light" ? "light" : "dark");
+applyTheme(root.dataset.theme ?? "dark");
 
-themeToggle.addEventListener("click", function () {
+themeToggle?.addEventListener("click", function () {
 
-    const currentTheme = root.getAttribute("data-theme");
+    const currentTheme = root.dataset.theme;
 
     const newTheme =
         currentTheme === "dark" ? "light" : "dark";
 
     applyTheme(newTheme);
 
-    localStorage.setItem("theme", newTheme);
+    try {
+        localStorage.setItem("theme", newTheme);
+    } catch {
+        // Keep the selection for this page even when storage is unavailable.
+    }
 });
 
 // Project category filtering

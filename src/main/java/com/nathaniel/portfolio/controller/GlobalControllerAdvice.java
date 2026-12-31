@@ -7,6 +7,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ModelAttribute;
 
+import java.time.Year;
+
 @ControllerAdvice
 public class GlobalControllerAdvice {
 
@@ -16,6 +18,11 @@ public class GlobalControllerAdvice {
             SiteProperties siteProperties) {
 
         this.siteProperties = siteProperties;
+    }
+
+    @ModelAttribute("currentYear")
+    public int currentYear() {
+        return Year.now().getValue();
     }
 
     @ModelAttribute("siteName")

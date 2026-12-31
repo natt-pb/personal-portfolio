@@ -54,8 +54,33 @@
 
     <title th:text="${pageTitle}">Portfolio</title>
 
-    <link rel="stylesheet"
-          th:href="@{/css/style.css}">
+    <script>
+        // Set the theme before the browser paints the page.
+        (() => {
+            let theme;
+            try {
+                theme = localStorage.getItem("theme");
+            } catch {
+                // Storage may be blocked by browser privacy settings.
+            }
+
+            if (theme !== "light" && theme !== "dark") {
+                theme = window.matchMedia("(prefers-color-scheme: dark)").matches
+                    ? "dark" : "light";
+            }
+            document.documentElement.dataset.theme = theme;
+        })();
+    </script>
+
+    <link rel="stylesheet" th:href="@{/css/variables.css}">
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+    <link rel="stylesheet" th:href="@{/css/navigation.css}">
+    <link rel="stylesheet" th:href="@{/css/projects.css}">
+    <link rel="stylesheet" th:href="@{/css/articles.css}">
+    <link rel="stylesheet" th:href="@{/css/responsive.css}">
+    <link rel="stylesheet" th:href="@{/css/accessibility.css}">
 
     <link rel="canonical"
           th:href="${canonicalUrl}">

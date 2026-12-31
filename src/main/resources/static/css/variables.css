@@ -1,0 +1,23 @@
+/* === Theme variables === */
+
+:root {
+    color-scheme: dark;
+    --bg-color: #101114;
+    --surface-color: #18191d;
+    --text-color: #eeeeee;
+    --muted-color: #a0a0a0;
+    --border-color: #2c2d32;
+    --accent-color: #8ab4f8;
+
+    --max-width: 1100px;
+}
+
+[data-theme="light"] {
+    color-scheme: light;
+    --bg-color: #faf9f6;
+    --surface-color: #ffffff;
+    --text-color: #222222;
+    --muted-color: #555555;
+    --border-color: #deded8;
+    --accent-color: #285a9e;
+}
