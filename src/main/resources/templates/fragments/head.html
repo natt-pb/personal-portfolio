@@ -17,7 +17,37 @@
     <meta name="robots"
           content="index, follow">
 
+    <!-- Open Graph metadata -->
 
+    <meta property="og:site_name"
+          th:content="${siteName}">
+
+    <meta property="og:title"
+          th:content="${title}">
+
+    <meta property="og:description"
+          th:content="${seoDescription != null
+          ? seoDescription : siteDescription}">
+
+    <meta property="og:url"
+          th:content="${canonicalUrl}">
+
+    <meta property="og:type"
+          th:content="${ogType != null
+          ? ogType : 'website'}">
+
+    <meta property="og:locale"
+          content="en_US">
+
+    <meta name="twitter:card"
+          content="summary">
+
+    <meta name="twitter:title"
+          th:content="${title}">
+
+    <meta name="twitter:description"
+          th:content="${seoDescription != null
+          ? seoDescription : siteDescription}">
 
     <title th:text="${pageTitle}">Portfolio</title>
 

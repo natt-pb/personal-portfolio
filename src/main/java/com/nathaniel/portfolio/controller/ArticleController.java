@@ -202,6 +202,7 @@ public class ArticleController {
                 "seoDescription",
                 article.getDescription()
         );
+        model.addAttribute("ogType", "article");
 
         return "article-details";
     }
