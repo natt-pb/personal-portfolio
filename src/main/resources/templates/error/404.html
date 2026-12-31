@@ -1,7 +1,16 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html
+        lang="en" xmlns:th="http://www.thymeleaf.org"
+        th:with="robotsDirective='noindex, follow'">
 
-<head th:replace="~{fragments/head :: head('Page Not Found | Nathaniel Baah')}">
+<head
+        th:replace="~{
+        fragments/head :: head('Page Not Found | Nathaniel Baah')}">
+
+    <link rel="canonical"
+          th:if="${canonicalUrl != null
+          and robotsDirective != 'noindex, follow'}"
+          th:href="${canonicalUrl}">
 </head>
 
 <body>
@@ -9,7 +18,8 @@
 <header th:replace="~{fragments/navbar :: navbar}">
 </header>
 
-<main class="container error-page">
+<main class="container error-page" id="main-content"
+      tabindex="-1">
 
     <p class="error-code">404</p>
 

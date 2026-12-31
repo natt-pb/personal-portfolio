@@ -1,15 +1,22 @@
 const themeToggle = document.getElementById("theme-toggle");
 const root = document.documentElement;
+const highlightLight = document.getElementById("highlight-light");
+const highlightDark = document.getElementById("highlight-dark");
 
 const savedTheme = localStorage.getItem("theme");
 
 function applyTheme(theme) {
     root.setAttribute("data-theme", theme);
+    const isDark = theme === "dark";
 
+    if (highlightLight && highlightDark) {
+        highlightLight.disabled = isDark;
+        highlightDark.disabled = !isDark;
+    }
 
     themeToggle.setAttribute(
         "aria-label",
-        theme === "dark"
+        isDark
             ? "Switch to light mode"
             : "Switch to dark mode"
     );

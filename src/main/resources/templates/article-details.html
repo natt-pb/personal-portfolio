@@ -11,7 +11,8 @@
 <header th:replace="~{fragments/navbar :: navbar}">
 </header>
 
-<main class="container article-detail-page">
+<main class="container article-detail-page" id="main-content"
+      tabindex="-1">
 
     <a class="back-link"
        th:href="@{${basePath}}"
@@ -107,12 +108,13 @@
 
 <footer th:replace="~{fragments/footer :: footer}">
 </footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
 
 <script>
-    if (window.hljs) {
-        hljs.highlightAll();
-    }
+    document.addEventListener("DOMContentLoaded", () => {
+        if (window.hljs) {
+            hljs.highlightAll();
+        }
+    });
 </script>
 </body>
 </html>

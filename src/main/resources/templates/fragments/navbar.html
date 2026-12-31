@@ -3,7 +3,10 @@
 <body>
 
 <header th:fragment="navbar" class="site-header">
-
+    <a href="#main-content"
+       class="skip-link">
+        Skip to main content
+    </a>
     <nav class="navbar container"
          aria-label="Main navigation">
 
@@ -13,11 +16,48 @@
 
         <div class="nav-links" id="nav-links">
 
-            <a th:href="@{/}">Home</a>
-            <a th:href="@{/projects}">Projects</a>
-            <a th:href="@{/blog}">Blog</a>
-            <a th:href="@{/notes}">Learning Notes</a>
-            <a th:href="@{/about}">About</a>
+            <a th:href="@{/}"
+               th:classappend="${currentPath == '/'
+           ? 'active' : ''}"
+               th:attr="aria-current=${currentPath == '/'
+           ? 'page' : null}">
+                Home
+            </a>
+
+            <a th:href="@{/projects}"
+               th:classappend="${currentPath == '/projects'
+           or #strings.startsWith(currentPath, '/projects/')
+           ? 'active' : ''}"
+               th:attr="aria-current=${currentPath == '/projects'
+           ? 'page' : null}">
+                Projects
+            </a>
+
+            <a th:href="@{/blog}"
+               th:classappend="${currentPath == '/blog'
+           or #strings.startsWith(currentPath, '/blog/')
+           ? 'active' : ''}"
+               th:attr="aria-current=${currentPath == '/blog'
+           ? 'page' : null}">
+                Blog
+            </a>
+
+            <a th:href="@{/notes}"
+               th:classappend="${currentPath == '/notes'
+           or #strings.startsWith(currentPath, '/notes/')
+           ? 'active' : ''}"
+               th:attr="aria-current=${currentPath == '/notes'
+           ? 'page' : null}">
+                Learning Notes
+            </a>
+
+            <a th:href="@{/about}"
+               th:classappend="${currentPath == '/about'
+           ? 'active' : ''}"
+               th:attr="aria-current=${currentPath == '/about'
+           ? 'page' : null}">
+                About
+            </a>
 
         </div>
 

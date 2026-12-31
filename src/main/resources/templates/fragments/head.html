@@ -15,7 +15,8 @@
           th:content="${siteName}">
 
     <meta name="robots"
-          content="index, follow">
+          th:content="${robotsDirective != null
+          ? robotsDirective : 'index, follow'}">
 
     <!-- Open Graph metadata -->
 
@@ -49,6 +50,8 @@
           th:content="${seoDescription != null
           ? seoDescription : siteDescription}">
 
+
+
     <title th:text="${pageTitle}">Portfolio</title>
 
     <link rel="stylesheet"
@@ -57,9 +60,20 @@
     <link rel="canonical"
           th:href="${canonicalUrl}">
 
+    <th:block th:if="${enableHighlighting == true}">
+        <link id="highlight-light"
+              rel="stylesheet"
+              th:href="@{/vendor/highlight/github.min.css}">
+
+        <link id="highlight-dark"
+              rel="stylesheet"
+              th:href="@{/vendor/highlight/github-dark.min.css}"
+              disabled>
+
+        <script th:src="@{/vendor/highlight/highlight.min.js}" defer></script>
+    </th:block>
+
     <script th:src="@{/js/main.js}" defer></script>
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css">
 </head>
 
 </html>

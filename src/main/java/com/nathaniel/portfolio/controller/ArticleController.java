@@ -171,6 +171,7 @@ public class ArticleController {
         );
 
         model.addAttribute("article", article);
+        model.addAttribute("enableHighlighting", true);
         model.addAttribute("content", content);
 
         model.addAttribute(

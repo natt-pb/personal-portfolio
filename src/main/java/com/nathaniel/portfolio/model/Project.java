@@ -13,10 +13,10 @@ public class Project {
     private final String slug;
     private final String overview;
 
-    public Project(String title,
-                   String slug,
-                   String overview,
+    public Project(String slug,
+                   String title,
                    String description,
+                   String overview,
                    List<String> technologies,
                    String status,
                    String githubUrl,

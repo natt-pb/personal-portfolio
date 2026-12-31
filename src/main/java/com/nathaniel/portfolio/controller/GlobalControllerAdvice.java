@@ -42,4 +42,14 @@ public class GlobalControllerAdvice {
 
         return baseUrl + request.getRequestURI();
     }
+
+    @ModelAttribute("currentPath")
+    public String currentPath(
+            HttpServletRequest request) {
+
+        return request.getRequestURI()
+                .substring(
+                        request.getContextPath().length()
+                );
+    }
 }
