@@ -21,12 +21,25 @@ public class HomeController {
                 "featuredProjects",
                 projectService.getFeaturedProjects()
         );
+        model.addAttribute(
+                "seoDescription",
+                "Nathaniel Baah is a Computer Science student "
+                        + "at the University of Cape Coast. Explore "
+                        + "his software engineering, machine learning, "
+                        + "data engineering and embedded systems projects."
+        );
 
         return "index";
     }
 
     @GetMapping("/about")
-    public String about() {
-        return "about";
+    public String about(Model model) {
+
+        model.addAttribute(
+                "seoDescription",
+                "Learn more about Nathaniel Baah, a Computer "
+                        + "Science student at the University of Cape Coast, "
+                        + "his technical interests and development journey."
+        );return "about";
     }
 }

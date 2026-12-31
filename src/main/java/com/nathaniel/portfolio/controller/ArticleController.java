@@ -80,6 +80,15 @@ public class ArticleController {
                         : "A growing collection of technical concepts, study notes and things I learn along the way."
         );
 
+        model.addAttribute(
+                "seoDescription",
+                isBlog
+                        ? "Articles about software engineering, "
+                        + "data systems and technology."
+                        : "Technical learning notes covering "
+                        + "algorithms, programming and computer science."
+        );
+
         return "articles";
     }
 
@@ -187,6 +196,11 @@ public class ArticleController {
                         article,
                         3
                 )
+        );
+
+        model.addAttribute(
+                "seoDescription",
+                article.getDescription()
         );
 
         return "article-details";

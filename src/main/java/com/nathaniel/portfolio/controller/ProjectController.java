@@ -29,6 +29,13 @@ public class ProjectController {
                 projectService.getAllProjects()
         );
 
+        model.addAttribute(
+                "seoDescription",
+                "Explore my technical projects in software "
+                        + "engineering, machine learning, data engineering "
+                        + "and embedded systems."
+        );
+
         return "projects";
     }
 
@@ -47,6 +54,11 @@ public class ProjectController {
                 );
 
         model.addAttribute("project", project);
+
+        model.addAttribute(
+                "seoDescription",
+                project.getDescription()
+        );
 
         return "project-details";
     }
