@@ -7,10 +7,6 @@
         th:replace="~{
         fragments/head :: head('Page Not Found | Nathaniel Baah')}">
 
-    <link rel="canonical"
-          th:if="${canonicalUrl != null
-          and robotsDirective != 'noindex, follow'}"
-          th:href="${canonicalUrl}">
 </head>
 
 <body>

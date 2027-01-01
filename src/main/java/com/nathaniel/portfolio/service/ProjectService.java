@@ -10,7 +10,7 @@ import java.util.Optional;
 @Service
 public class ProjectService {
 
-    private final List<Project> projects = List.of(
+    private static final List<Project> DEFAULT_PROJECTS = List.of(
 
             new Project(
                     "personal-portfolio",
@@ -82,6 +82,16 @@ public class ProjectService {
                     ProjectCategory.DATA_ENGINEERING
             )
     );
+
+    private final List<Project> projects;
+
+    public ProjectService() {
+        this(DEFAULT_PROJECTS);
+    }
+
+    ProjectService(List<Project> projects) {
+        this.projects = List.copyOf(projects);
+    }
 
     public List<Project> getAllProjects() {
         return projects;

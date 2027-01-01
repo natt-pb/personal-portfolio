@@ -24,7 +24,7 @@
           th:content="${siteName}">
 
     <meta property="og:title"
-          th:content="${title}">
+          th:content="${pageTitle}">
 
     <meta property="og:description"
           th:content="${seoDescription != null
@@ -44,7 +44,7 @@
           content="summary">
 
     <meta name="twitter:title"
-          th:content="${title}">
+          th:content="${pageTitle}">
 
     <meta name="twitter:description"
           th:content="${seoDescription != null
@@ -83,6 +83,8 @@
     <link rel="stylesheet" th:href="@{/css/accessibility.css}">
 
     <link rel="canonical"
+          th:if="${canonicalUrl != null
+          and robotsDirective != 'noindex, follow'}"
           th:href="${canonicalUrl}">
 
     <th:block th:if="${enableHighlighting == true}">

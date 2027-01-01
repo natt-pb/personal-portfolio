@@ -19,7 +19,7 @@ public class ArticleService {
 
     private static final int WORDS_PER_MINUTE = 200;
 
-    private final List<Article> articles = List.of(
+    private static final List<Article> DEFAULT_ARTICLES = List.of(
 
             new Article(
                     "building-my-portfolio",
@@ -41,6 +41,16 @@ public class ArticleService {
                     "content/notes/understanding-big-o.md"
             )
     );
+
+    private final List<Article> articles;
+
+    public ArticleService() {
+        this(DEFAULT_ARTICLES);
+    }
+
+    ArticleService(List<Article> articles) {
+        this.articles = List.copyOf(articles);
+    }
 
     private record ArticleMatch(
             Article article,
