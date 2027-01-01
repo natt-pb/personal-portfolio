@@ -1,5 +1,7 @@
 package com.nathaniel.portfolio.controller;
 
+import com.nathaniel.portfolio.TestDatabase;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -26,6 +28,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
         properties = "site.url=https://portfolio.example")
 @AutoConfigureMockMvc
+@TestDatabase
 class PublicPagesTest {
     private static final String SITE = "https://portfolio.example";
 

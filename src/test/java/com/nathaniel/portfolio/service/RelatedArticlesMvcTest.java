@@ -1,5 +1,7 @@
 package com.nathaniel.portfolio.service;
 
+import com.nathaniel.portfolio.TestDatabase;
+
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -13,6 +15,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest
 @AutoConfigureMockMvc
+@TestDatabase
 class RelatedArticlesMvcTest {
     @TestBean
     private ArticleService articleService;
