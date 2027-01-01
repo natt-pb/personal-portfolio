@@ -8,12 +8,13 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 import java.util.Optional;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.*;
 
 class ArticleServiceTest {
 
     private final ArticleService articleService =
-            new ArticleService();
+            ArticleFixtures.catalog();
 
     @Test
     void shouldReturnAllArticles() {
@@ -21,7 +22,8 @@ class ArticleServiceTest {
         List<Article> articles =
                 articleService.getAllArticles();
 
-        assertEquals(2, articles.size());
+        assertThat(articles).extracting(Article::getSlug).containsExactlyInAnyOrder(
+                "older", "strong", "understanding-big-o", "middle", "blog", "recent", "unrelated");
     }
 
     @Test
@@ -125,52 +127,25 @@ class ArticleServiceTest {
 
     @Test
     void shouldSortArticlesNewestFirst() {
-
-        List<Article> articles =
-                articleService.getAllArticles();
-
-        for (int i = 1; i < articles.size(); i++) {
-
-            assertFalse(
-                    articles.get(i - 1)
-                            .getPublishedDate()
-                            .isBefore(
-                                    articles.get(i)
-                                            .getPublishedDate()
-                            )
-            );
-        }
-
+        assertThat(articleService.getAllArticles()).extracting(Article::getSlug)
+                .containsExactly("unrelated", "recent", "blog", "middle",
+                        "understanding-big-o", "strong", "older");
+        assertThat(articleService.getArticlesByType(ArticleType.NOTE)).extracting(Article::getSlug)
+                .containsExactly("unrelated", "recent", "middle", "understanding-big-o", "strong", "older");
     }
 
     @Test
     void shouldSearchArticlesByKeyword() {
-
-        List<Article> results =
-                articleService.searchArticles(
-                        ArticleType.NOTE,
-                        "Big O",
-                        ""
-                );
-        assertEquals(1, results.size());
-
-        assertEquals(
-                "understanding-big-o",
-                results.getFirst().getSlug()
-        );
+        assertThat(articleService.searchArticles(ArticleType.NOTE, "Big O", ""))
+                .extracting(Article::getSlug).containsExactly("understanding-big-o");
+        assertThat(articleService.searchArticles(ArticleType.NOTE, "study guide", " dsa "))
+                .extracting(Article::getSlug).containsExactly("middle", "understanding-big-o", "strong", "older");
     }
 
     @Test
     void shouldSearchIgnoringCase() {
-
-        List<Article> results = articleService.searchArticles(
-                ArticleType.NOTE,
-                "PYTHON",
-                ""
-
-        );
-
-        assertFalse(results.isEmpty());
+        assertThat(articleService.searchArticles(ArticleType.NOTE, "PYTHON", ""))
+                .extracting(Article::getSlug).containsExactly("understanding-big-o");
     }
 
     @Test
@@ -196,15 +171,9 @@ class ArticleServiceTest {
 
     @Test
     void shouldCombineKeywordAndTag() {
-
-        List<Article> results =
-                articleService.searchArticles(
-                        ArticleType.NOTE,
-                        "Big O",
-                        "DSA"
-                );
-
-        assertEquals(1, results.size());
+        assertThat(articleService.searchArticles(ArticleType.NOTE, "Big O", "DSA"))
+                .extracting(Article::getSlug).containsExactly("understanding-big-o");
+        assertThat(articleService.searchArticles(ArticleType.NOTE, "Big O", "TCP")).isEmpty();
     }
 
     @Test
@@ -336,21 +305,12 @@ class ArticleServiceTest {
 
     @Test
     void shouldRespectRecommendationLimit() {
-
-        Article article = articleService
-                .getArticleBySlug(
-                        "understanding-big-o",
-                        ArticleType.NOTE
-                )
+        Article current = articleService.getArticleBySlug("understanding-big-o", ArticleType.NOTE)
                 .orElseThrow();
-
-        List<Article> related =
-                articleService.getRelatedArticles(
-                        article,
-                        3
-                );
-
-        assertTrue(related.size() <= 3);
+        assertThat(articleService.getRelatedArticles(current, 10)).extracting(Article::getSlug)
+                .containsExactly("strong", "recent", "middle", "older");
+        assertThat(articleService.getRelatedArticles(current, 3)).extracting(Article::getSlug)
+                .containsExactly("strong", "recent", "middle");
     }
 
 }
